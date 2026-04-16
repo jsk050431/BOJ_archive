@@ -1,0 +1,11 @@
+{
+  "submissionId": 88427767,
+  "problemId": 2108,
+  "problemTitle": "통계학",
+  "result": "런타임 에러 (IndexError)",
+  "memory": 0,
+  "time": 0,
+  "language": "PyPy3 / 수정",
+  "codeLength": 621,
+  "submittedAt": "2025년 1월 9일 22:59:46"
+}

@@ -1,0 +1,23 @@
+from collections import deque
+import sys
+input = sys.stdin.readline
+node, edge = map(int, input().split())
+graph = [[] for _ in range(node+1)]
+
+for i in range(edge):
+    nodeA, nodeB = map(int, input().split())
+    graph[nodeA].append(nodeB)
+    graph[nodeB].append(nodeA)
+
+connection = 0
+for i in range(len(graph)):
+    if graph[i]:
+        connection += 1
+        dq = deque([i])
+        while dq:
+            target = dq.popleft()
+            for j in graph[target]:
+                if graph[j]:
+                    dq.append(j)
+            graph[target] = []
+print(connection)

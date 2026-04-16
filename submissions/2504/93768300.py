@@ -1,0 +1,38 @@
+from collections import deque
+dq = deque()
+
+for i in input():
+
+    if i == "(" or i == "[":
+        dq.append(i)
+
+    elif i == ")":
+        popped = dq.pop()
+        if popped == "(":
+            dq.append(2)
+        elif type(popped) == int:
+            while dq[-1] != "(":
+                popped += dq.pop()
+            dq.pop()
+            dq.append(2*popped)
+        else:
+            print(0)
+            exit()
+
+    elif i == "]":
+        popped = dq.pop()
+        if popped == "[":
+            dq.append(3)
+        elif type(popped) == int:
+            while dq[-1] != "[":
+                popped += dq.pop()
+            dq.pop()
+            dq.append(3*popped)
+        else:
+            print(0)
+            exit()
+
+try:
+    print(sum(dq))
+except:
+    print(0)

@@ -1,0 +1,28 @@
+import sys
+input = sys.stdin.readline
+k,n = map(int, input().split())
+line = []
+for i in range(k):
+    line.append(int(input()))
+
+startNum = 1
+endNum = max(line)
+length_max = 0
+
+while True:
+    length = (startNum + endNum)//2
+    pcs = sum(map(lambda x: x//length, line))
+
+    if startNum == endNum:
+        print(length_max)
+        break
+
+    elif pcs >= n:
+        length_max = length
+        if startNum+1 == endNum:
+            startNum = length+1
+        else:
+            startNum = length
+
+    elif pcs < n:
+        endNum = length
